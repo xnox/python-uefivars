@@ -363,6 +363,17 @@ class EDK2UEFIVarStore(UEFIVarStore):
                         'option "filesize" requires a second argument'
                     )
                 self.length = int(option[1]) * 1024
+            elif option[0] == 'preset':
+                if (len(option) != 2 or option[1] not in ["ovmf2m","ovmf4m","aavmf"]):
+                    raise SystemExit(
+                        'option "preset" requires a second argument of ovmf2m, ovmf4m, or aavmf'
+                    )
+                presetvalues = {
+                    "ovmf2m": (131072, [(32, 4096)]),
+                    "ovmf4m": (540672, [(132, 4096)]),
+                    "aavmf": (786432, [(3, 262144)]),
+                }
+                self.length, self.blockmap = presetvalues[option[1]]
             else:
                 raise SystemExit(
                     'Unknown Option type "{}"'.format(option)
